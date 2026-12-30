@@ -262,6 +262,7 @@
 
     var priceEl = document.getElementById('mono-price');
     var oldEl = document.getElementById('mono-old-price');
+    var savePill = document.getElementById('mono-save-pill');
     var ctaPrice = document.getElementById('mono-cta-price');
     var stickyLabel = document.getElementById('sticky-pdp-label');
     var stickyPrice = document.getElementById('sticky-pdp-price');
@@ -279,6 +280,14 @@
         oldEl.hidden = false;
       } else {
         oldEl.hidden = true;
+      }
+    }
+    if (savePill) {
+      if (isSub) {
+        savePill.textContent = offer.subSaveLabel;
+        savePill.hidden = false;
+      } else {
+        savePill.hidden = true;
       }
     }
 

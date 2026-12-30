@@ -1972,6 +1972,38 @@ h1, h2, h3 {
   }
 }
 
+/* Subtle single-line key facts under price (borderless) */
+.pdp-micro-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 0 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #ece9e2;
+  font-size: 12px;
+  font-weight: 400;
+  color: #475569;
+}
+
+.pdp-micro-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.pdp-micro-row svg {
+  width: 14px;
+  height: 14px;
+  stroke: #14453d;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
 /* Ultra-compact Buy Box (3-second clarity) */
 /* Refined Light Typography Override */
 body {
@@ -3200,4 +3232,36 @@ body {
   .container {
     width: min(100% - 32px, 1140px);
   }
+}
+
+/* Subtle single-line key facts under price (borderless) */
+.pdp-micro-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 0 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #ece9e2;
+  font-size: 12px;
+  font-weight: 400;
+  color: #475569;
+}
+
+.pdp-micro-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.pdp-micro-row svg {
+  width: 14px;
+  height: 14px;
+  stroke: #14453d;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
 }
