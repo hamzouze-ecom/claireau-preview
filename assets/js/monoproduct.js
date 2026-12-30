@@ -399,6 +399,25 @@
       });
     });
 
+    document.querySelectorAll('.pdp-article-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.pdp-res-card');
+        if (!card) return;
+        var open = card.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Refermer ↑' : 'Lire le mini-article →';
+      });
+    });
+
+    var nlForm = document.getElementById('pdp-newsletter-form');
+    if (nlForm) {
+      nlForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showToast('Merci ! Votre inscription à la newsletter est enregistrée.');
+        nlForm.reset();
+      });
+    }
+
     renderConfigurator();
     renderCart();
   });
