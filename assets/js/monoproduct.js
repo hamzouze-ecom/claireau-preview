@@ -464,10 +464,10 @@
         var diffMin = Math.max(1, Math.floor((cutoff - now) / 60000));
         var h = Math.floor(diffMin / 60);
         var m = diffMin % 60;
-        var timeLeft = (h > 0 ? (h + 'h ') : '') + String(m).padStart(2, '0') + ' min';
-        el.innerHTML = '<strong>En stock</strong> · Commandez avant 15h (<strong>' + timeLeft + '</strong>) pour une expédition aujourd\'hui';
+        var timeLeft = (h > 0 ? (h + 'h ') : '') + String(m).padStart(2, '0') + 'm';
+        el.innerHTML = '<strong>Expédié aujourd\'hui</strong> · Encore ' + timeLeft + ' (avant 15h)';
       } else {
-        el.innerHTML = '<strong>En stock</strong> · Expédition demain matin sous 24h';
+        el.innerHTML = '<strong>En stock</strong> · Expédié demain matin';
       }
     }
     updateDispatchUrgency();
