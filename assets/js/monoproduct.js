@@ -429,5 +429,30 @@
 
     renderConfigurator();
     renderCart();
+
+    function updateDispatchUrgency() {
+      var el = document.getElementById('pdp-dispatch-text');
+      if (!el) return;
+      var now = new Date();
+      var day = now.getDay();
+      var cutoff = new Date(now);
+      cutoff.setHours(15, 0, 0, 0);
+
+      if (day === 0 || day === 6) {
+        el.innerHTML = '<strong>En stock</strong> · Expédié dès lundi matin';
+        return;
+      }
+      if (now < cutoff) {
+        var diffMin = Math.max(1, Math.floor((cutoff - now) / 60000));
+        var h = Math.floor(diffMin / 60);
+        var m = diffMin % 60;
+        var timeLeft = (h > 0 ? (h + 'h ') : '') + String(m).padStart(2, '0') + ' min';
+        el.innerHTML = '<strong>En stock</strong> · Commandez avant 15h (<strong>' + timeLeft + '</strong>) pour une expédition aujourd\'hui';
+      } else {
+        el.innerHTML = '<strong>En stock</strong> · Expédition demain matin sous 24h';
+      }
+    }
+    updateDispatchUrgency();
+    window.setInterval(updateDispatchUrgency, 60000);
   });
 })();

@@ -2004,6 +2004,38 @@ h1, h2, h3 {
   flex-shrink: 0;
 }
 
+/* Subtle real dispatch urgency line above Add to Cart */
+.pdp-dispatch-urgency {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #14453d;
+  line-height: 1.35;
+}
+
+.pdp-dispatch-urgency strong {
+  font-weight: 500;
+}
+
+.pdp-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #14453d;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(20, 69, 61, 0.45);
+  animation: clrPulseDot 2.2s ease-out infinite;
+}
+
+@keyframes clrPulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(20, 69, 61, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(20, 69, 61, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(20, 69, 61, 0); }
+}
+
 /* Ultra-compact Buy Box (3-second clarity) */
 /* Refined Light Typography Override */
 body {
@@ -3264,4 +3296,36 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
   flex-shrink: 0;
+}
+
+/* Subtle real dispatch urgency line above Add to Cart */
+.pdp-dispatch-urgency {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #14453d;
+  line-height: 1.35;
+}
+
+.pdp-dispatch-urgency strong {
+  font-weight: 500;
+}
+
+.pdp-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #14453d;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(20, 69, 61, 0.45);
+  animation: clrPulseDot 2.2s ease-out infinite;
+}
+
+@keyframes clrPulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(20, 69, 61, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(20, 69, 61, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(20, 69, 61, 0); }
 }
