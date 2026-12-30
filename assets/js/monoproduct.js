@@ -295,6 +295,15 @@
       btn.classList.toggle('is-active', btn.getAttribute('data-mono-offer') === state.offer);
     });
 
+    var soloNowEl = document.getElementById('offer-price-solo');
+    var soloOldEl = document.getElementById('offer-old-solo');
+    var duoNowEl = document.getElementById('offer-price-duo');
+    var duoOldEl = document.getElementById('offer-old-duo');
+    if (soloNowEl) soloNowEl.textContent = (isSub ? 79 : 99) + ' €';
+    if (soloOldEl) { soloOldEl.textContent = '99 €'; soloOldEl.hidden = !isSub; }
+    if (duoNowEl) duoNowEl.textContent = (isSub ? 134 : 168) + ' €';
+    if (duoOldEl) { duoOldEl.textContent = (isSub ? 158 : 198) + ' €'; duoOldEl.hidden = false; }
+
     var swatchContainer = document.getElementById('mono-swatches');
     if (swatchContainer) {
       if (state.offer === 'duo') {

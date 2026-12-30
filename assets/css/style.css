@@ -3194,11 +3194,64 @@ body {
 }
 
 .mono-offer-btn {
+  position: relative;
   min-width: 0;
   border: none;
   border-radius: 10px;
   background: #f6f5f2;
   padding: 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.mono-offer-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mono-offer-left strong {
+  display: block;
+  font-size: 13px;
+  color: var(--clr-ink);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mono-offer-left small {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.mono-offer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  line-height: 1.15;
+}
+
+.mono-offer-price {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--clr-ink);
+  white-space: nowrap;
+  margin-top: 0 !important;
+}
+
+.mono-offer-right del {
+  font-size: 11px;
+  color: #94a3b8;
+  text-decoration: line-through;
+  white-space: nowrap;
+  margin-top: 2px;
 }
 
 .mono-offer-btn:hover {
