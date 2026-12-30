@@ -403,6 +403,81 @@ body.ed-body {
   padding: 88px 0;
 }
 
+/* Infinite UGC Portrait Marquee Band */
+.ugc-band {
+  background: #f9f8f6;
+  padding: 56px 0 60px;
+  overflow: hidden;
+}
+
+.ugc-band-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 400;
+  color: #1a1a1a;
+  text-align: center;
+  margin: 0 0 32px;
+  padding: 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.ugc-marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.ugc-track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  animation: ugcScroll 42s linear infinite;
+  will-change: transform;
+}
+
+.ugc-marquee:hover .ugc-track {
+  animation-play-state: paused;
+}
+
+.ugc-card {
+  width: 215px;
+  aspect-ratio: 3 / 4;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ece9e2;
+}
+
+.ugc-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+@keyframes ugcScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .ugc-band {
+    padding: 40px 0 44px;
+  }
+  .ugc-band-title {
+    margin-bottom: 22px;
+  }
+  .ugc-track {
+    gap: 12px;
+    animation-duration: 34s;
+  }
+  .ugc-card {
+    width: 170px;
+    border-radius: 10px;
+  }
+}
+
 /* 4. Problem / Solution (2 columns) */
 .ed-ps-grid {
   display: grid;
