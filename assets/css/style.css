@@ -1773,6 +1773,45 @@ h1, h2, h3 {
   }
 }
 
+/* Monochrome Scrolling Authority Marquee */
+.ed-marquee {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e2dc;
+  padding: 16px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ed-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 52px;
+  animation: edMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.ed-marquee-item {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.ed-marquee-item--sans {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+@keyframes edMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 /* ==========================================================================
    PDP Below-the-Fold Rhythm (#FFFFFF / #F6F5F2 / #0F3D37)
    ========================================================================== */
