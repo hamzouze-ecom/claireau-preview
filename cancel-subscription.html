@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLAIREAU — Gérer ou annuler mon abonnement</title>
+  <meta name="description" content="Gérez, mettez en pause ou annulez votre abonnement filtres Claireau en quelques secondes avec votre numéro de commande.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="announcement-bar">Offre Pack Duo -15% · Expédié sous 24h · Livraison offerte dès 60 €</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Claireau accueil">
+        <img src="assets/images/logo.svg" alt="CLAIREAU">
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="product.html">Pommeau</a>
+        <a href="product.html#avis">Avis</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" data-open-cart aria-label="Ouvrir le panier">
+          <span>Panier</span>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile">
+    <a href="index.html">Accueil</a>
+    <a href="product.html">Pommeau</a>
+    <a href="index.html#technologie">Technologie</a>
+    <a href="product.html#avis">Avis</a>
+    <a href="cancel-subscription.html">Annuler mon abonnement</a>
+  </nav>
+
+  <main>
+    <section class="band-white section" style="padding:48px 0 64px;">
+      <div class="container" style="max-width:560px;">
+        <span class="eyebrow">Espace abonné · Sans engagement</span>
+        <h1 class="pdp-serif-title" style="font-size:clamp(2.1rem,4vw,2.8rem)!important;margin-bottom:10px!important;">Gérer ou annuler mon abonnement</h1>
+        <p style="font-size:14.5px;color:#57534e;margin:0 0 28px;line-height:1.55;">
+          Renseignez votre email et votre numéro de commande pour mettre en pause, décaler ou résilier immédiatement votre envoi de filtres.
+        </p>
+
+        <form id="cancel-sub-form" style="display:grid;gap:16px;">
+          <div class="form-field" style="margin:0;">
+            <label for="cancel-email">Email utilisé lors de la commande *</label>
+            <input type="email" id="cancel-email" required placeholder="prenom.nom@email.com" autocomplete="email" style="background:#f9f8f6;border:none;border-radius:10px;padding:12px 14px;">
+          </div>
+
+          <div class="form-field" style="margin:0;">
+            <label for="cancel-order">Numéro de commande *</label>
+            <input type="text" id="cancel-order" required placeholder="Ex. #CLR-1042" style="background:#f9f8f6;border:none;border-radius:10px;padding:12px 14px;">
+          </div>
+
+          <div class="form-field" style="margin:0;">
+            <label for="cancel-action">Que souhaitez-vous faire ? *</label>
+            <select id="cancel-action" required style="background:#f9f8f6;border:none;border-radius:10px;padding:12px 14px;">
+              <option value="Annuler définitivement mon abonnement">Annuler définitivement mon abonnement</option>
+              <option value="Mettre en pause 30 jours">Mettre en pause 30 jours</option>
+              <option value="Décaler la prochaine recharge de 60 jours">Décaler la prochaine recharge de 60 jours</option>
+            </select>
+          </div>
+
+          <div class="form-field" style="margin:0;">
+            <label for="cancel-reason">Raison (facultatif)</label>
+            <select id="cancel-reason" style="background:#f9f8f6;border:none;border-radius:10px;padding:12px 14px;">
+              <option value="">Sélectionner une raison…</option>
+              <option value="J'ai encore du stock">J'ai encore un filtre d'avance</option>
+              <option value="Déménagement / changement de douche">Je déménage ou change de douche</option>
+              <option value="Budget">Question de budget</option>
+              <option value="Autre">Autre raison</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="min-height:50px;width:100%;background:#14453d;margin-top:6px;">
+            Confirmer ma demande
+          </button>
+
+          <p style="font-size:12px;color:#64748b;text-align:center;margin:4px 0 0;line-height:1.5;">
+            Aucun frais de résiliation. Un récapitulatif vous est envoyé par email sous quelques minutes.<br>
+            Besoin d'aide ? <a href="mailto:contact@claireau.fr" style="color:#14453d;font-weight:500;">contact@claireau.fr</a>
+          </p>
+        </form>
+
+        <!-- Confirmation receipt (shown after submit) -->
+        <div id="cancel-confirmation" hidden style="background:#eef4f2;border-radius:12px;padding:24px;margin-top:8px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <span style="width:28px;height:28px;border-radius:50%;background:#14453d;color:#fff;display:inline-grid;place-items:center;font-size:14px;flex-shrink:0;">✓</span>
+            <strong style="font-size:16px;color:#14453d;">Demande bien enregistrée</strong>
+          </div>
+          <p id="cancel-summary-text" style="font-size:13.5px;color:#334155;margin:0 0 14px;line-height:1.55;"></p>
+          <div style="font-size:12.5px;color:#475569;border-top:1px solid rgba(20,69,61,.15);padding-top:12px;display:grid;gap:4px;" id="cancel-receipt-meta"></div>
+          <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="index.html" class="btn btn-primary" style="background:#14453d;min-height:42px;padding:0 18px;font-size:13.5px;">Retour à l'accueil</a>
+            <button type="button" id="cancel-reset-btn" class="btn" style="background:transparent;color:#14453d;min-height:42px;padding:0 12px;font-size:13px;">Faire une autre demande</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pdp-footer-dark">
+    <div class="container">
+      <div class="pdp-footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 CLAIREAU</span>
+        <a href="mailto:contact@claireau.fr" style="color:#d1d5db;">contact@claireau.fr</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" data-close-cart></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Panier">
+    <div class="drawer-head"><h3>Votre panier (<span data-cart-count>0</span>)</h3><button type="button" class="drawer-close" data-close-cart aria-label="Fermer le panier">×</button></div>
+    <div class="shipping-meter"><div id="shipping-meter-text"></div><div class="meter-track"><div class="meter-fill" id="shipping-meter-fill"></div></div></div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Total TTC</span><span id="drawer-total-price">0,00 €</span></div>
+      <button type="button" class="btn btn-primary" style="width:100%;background:#14453d;" id="drawer-checkout-btn">Passer au paiement</button>
+    </div>
+  </aside>
+
+  <script src="assets/js/monoproduct.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('cancel-sub-form');
+      var box = document.getElementById('cancel-confirmation');
+      var summary = document.getElementById('cancel-summary-text');
+      var meta = document.getElementById('cancel-receipt-meta');
+      var resetBtn = document.getElementById('cancel-reset-btn');
+      if (!form || !box) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('cancel-email').value.trim();
+        var order = document.getElementById('cancel-order').value.trim();
+        var action = document.getElementById('cancel-action').value;
+        var reason = document.getElementById('cancel-reason').value;
+        var ref = 'ANN-' + String(Math.floor(100000 + Math.random() * 900000));
+        var nowStr = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+        summary.innerHTML = 'Votre demande (<strong>' + action + '</strong>) pour la commande <strong>' + order + '</strong> a bien été transmise. Un email de confirmation sera adressé à <strong>' + email + '</strong>.';
+        meta.innerHTML =
+          '<span><strong>Référence :</strong> ' + ref + '</span>' +
+          '<span><strong>Date :</strong> ' + nowStr + '</span>' +
+          (reason ? ('<span><strong>Raison :</strong> ' + reason + '</span>') : '');
+
+        form.hidden = true;
+        box.hidden = false;
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          form.reset();
+          box.hidden = true;
+          form.hidden = false;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
