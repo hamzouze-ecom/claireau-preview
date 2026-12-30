@@ -1,0 +1,423 @@
+(function () {
+  'use strict';
+
+  var CART_KEY = 'claireau_cart_v1';
+  var FREE_SHIPPING_THRESHOLD = 60.00;
+
+  var FINISHES = [
+    { id: 'chrome-blanc', label: 'Chrome Blanc', img: 'assets/images/finish-chrome-blanc.jpg', bg: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 65%, #e2e8f0 100%)' },
+    { id: 'chrome-rose', label: 'Chrome Rose', img: 'assets/images/finish-chrome-rose.jpg', bg: 'linear-gradient(135deg, #fce7f3 0%, #f5c2d1 65%, #e8a7bc 100%)' },
+    { id: 'nickel-brosse', label: 'Nickel Brossé', img: 'assets/images/finish-nickel-brosse.jpg', bg: 'linear-gradient(135deg, #e7e5e0 0%, #d8d5ce 55%, #b8b3a9 100%)' },
+    { id: 'noir-mat', label: 'Noir Mat', img: 'assets/images/finish-noir-mat.jpg', bg: 'linear-gradient(135deg, #334155 0%, #0f172a 100%)' }
+  ];
+
+  var OFFERS = {
+    solo: {
+      id: 'solo',
+      title: 'Pommeau Filtrant 2.0',
+      shortLabel: 'Pommeau seul',
+      subPrice: 79.00,
+      subCompare: 99.00,
+      oncePrice: 99.00,
+      refillPrice: 36.00,
+      refillCount: 1,
+      boxDesc: '1× Pommeau Filtrant 2.0, 1× Cartouche filtrante 3 étages (3 mois), 1× Joint universel G1/2", 1× Guide rapide.',
+      image: 'assets/images/finish-chrome-blanc.jpg',
+      perDay: '0,40 €/j'
+    },
+    duo: {
+      id: 'duo',
+      title: 'Pack Duo — Pommeaux Filtrants 2.0',
+      shortLabel: 'Pack Duo (2×)',
+      subPrice: 134.00,
+      subCompare: 158.00,
+      oncePrice: 168.00,
+      refillPrice: 72.00,
+      refillCount: 2,
+      boxDesc: '2× Pommeaux Filtrants 2.0 (finitions au choix), 2× Cartouches filtrantes 3 étages (3 mois chacune), 2× Joints universels G1/2", 1× Guide rapide.',
+      image: 'assets/images/pack-duo-hero.jpg',
+      perDay: '0,80 €/j'
+    }
+  };
+
+  var CROSS_SELL = {
+    handle: 'brosse-massante-cuir-chevelu',
+    variantId: 'CLR-BRS-01',
+    title: 'Brosse Massante',
+    price: 24.00,
+    compare: 29.00,
+    image: 'assets/images/product-eclipse.jpg'
+  };
+
+  var state = {
+    offer: 'duo',
+    finish1: FINISHES[0].id,
+    finish2: FINISHES[0].id,
+    mode: 'sub', // 'sub' | 'once'
+    freq: 90
+  };
+
+  function formatEUR(val) {
+    return Number(val || 0).toFixed(2).replace('.', ',') + ' €';
+  }
+
+  function finishById(id) {
+    return FINISHES.find(function (f) { return f.id === id; }) || FINISHES[0];
+  }
+
+  function loadCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { return []; }
+  }
+
+  function saveCart(cart) {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+  }
+
+  function showToast(msg) {
+    var toast = document.getElementById('claireau-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'claireau-toast';
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { toast.classList.remove('is-visible'); }, 3000);
+  }
+
+  function openDrawer() {
+    var d = document.getElementById('cart-drawer');
+    var b = document.getElementById('drawer-backdrop');
+    if (d) d.classList.add('is-open');
+    if (b) b.classList.add('is-open');
+  }
+
+  function closeDrawer() {
+    var d = document.getElementById('cart-drawer');
+    var b = document.getElementById('drawer-backdrop');
+    if (d) d.classList.remove('is-open');
+    if (b) b.classList.remove('is-open');
+  }
+
+  function renderCart() {
+    var cart = loadCart();
+    var count = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    var total = cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+
+    document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = String(count); });
+
+    var body = document.getElementById('drawer-body');
+    var totalEl = document.getElementById('drawer-total-price');
+    var meterText = document.getElementById('shipping-meter-text');
+    var meterFill = document.getElementById('shipping-meter-fill');
+    if (totalEl) totalEl.textContent = formatEUR(total);
+
+    if (meterText && meterFill) {
+      if (total >= FREE_SHIPPING_THRESHOLD) {
+        meterText.textContent = 'Livraison suivie en France offerte débloquée !';
+        meterFill.style.width = '100%';
+      } else {
+        meterText.textContent = 'Plus que ' + formatEUR(FREE_SHIPPING_THRESHOLD - total) + ' pour la livraison offerte.';
+        meterFill.style.width = Math.min(100, (total / FREE_SHIPPING_THRESHOLD) * 100) + '%';
+      }
+    }
+
+    if (!body) return;
+    if (cart.length === 0) {
+      body.innerHTML = '<p style="color:#64748b;text-align:center;padding:36px 8px;">Votre panier est vide.</p>';
+      return;
+    }
+
+    var html = cart.map(function (item) {
+      return (
+        '<div class="cart-item">' +
+          '<img src="' + item.image + '" alt="' + item.title + '">' +
+          '<div>' +
+            '<p class="cart-item-title">' + item.title + '</p>' +
+            '<div class="cart-item-var">' + item.variantLabel + '</div>' +
+            '<div class="cart-item-row">' +
+              '<div class="qty-ctrl">' +
+                '<button type="button" data-qty-minus="' + item.variantId + '" aria-label="Diminuer">−</button>' +
+                '<span>' + item.qty + '</span>' +
+                '<button type="button" data-qty-plus="' + item.variantId + '" aria-label="Augmenter">+</button>' +
+              '</div>' +
+              '<strong>' + formatEUR(item.price * item.qty) + '</strong>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    if (!cart.some(function (i) { return i.variantId === CROSS_SELL.variantId; })) {
+      html += (
+        '<div class="cart-upsell">' +
+          '<div><strong>' + CROSS_SELL.title + '</strong><br><span style="color:#64748b">' + formatEUR(CROSS_SELL.price) + ' <del>' + formatEUR(CROSS_SELL.compare) + '</del></span></div>' +
+          '<button type="button" class="btn-card-add" data-add-cross>+ Ajouter</button>' +
+        '</div>'
+      );
+    }
+
+    body.innerHTML = html;
+
+    body.querySelectorAll('[data-qty-minus]').forEach(function (b) {
+      b.addEventListener('click', function () { updateQty(b.getAttribute('data-qty-minus'), -1); });
+    });
+    body.querySelectorAll('[data-qty-plus]').forEach(function (b) {
+      b.addEventListener('click', function () { updateQty(b.getAttribute('data-qty-plus'), 1); });
+    });
+    body.querySelectorAll('[data-add-cross]').forEach(function (b) {
+      b.addEventListener('click', addCrossSell);
+    });
+  }
+
+  function updateQty(variantId, delta) {
+    var cart = loadCart();
+    var next = [];
+    cart.forEach(function (item) {
+      if (item.variantId === variantId) {
+        if (item.qty + delta > 0) {
+          item.qty += delta;
+          next.push(item);
+        }
+      } else {
+        next.push(item);
+      }
+    });
+    saveCart(next);
+    renderCart();
+  }
+
+  function addCrossSell() {
+    var cart = loadCart();
+    var ex = cart.find(function (i) { return i.variantId === CROSS_SELL.variantId; });
+    if (ex) ex.qty += 1;
+    else cart.push({
+      handle: CROSS_SELL.handle,
+      variantId: CROSS_SELL.variantId,
+      title: CROSS_SELL.title,
+      variantLabel: 'Se fixe sur le pommeau 2.0',
+      price: CROSS_SELL.price,
+      image: CROSS_SELL.image,
+      qty: 1
+    });
+    saveCart(cart);
+    renderCart();
+    openDrawer();
+    showToast('Brosse Massante ajoutée');
+  }
+
+  function addCurrentProduct() {
+    var offer = OFFERS[state.offer];
+    var f1 = finishById(state.finish1);
+    var f2 = finishById(state.finish2);
+    var isSub = state.mode === 'sub';
+    var price = isSub ? offer.subPrice : offer.oncePrice;
+    var finishesText = state.offer === 'duo' ? (f1.label + ' + ' + f2.label) : f1.label;
+    var modeText = isSub
+      ? ('Abo ' + offer.refillCount + ' filtre' + (offer.refillCount > 1 ? 's' : '') + ' / ' + state.freq + ' j (' + formatEUR(offer.refillPrice) + ')')
+      : 'Achat unique';
+    var vid = 'CLR-' + state.offer.toUpperCase() + '-' + state.finish1 + (state.offer === 'duo' ? '-' + state.finish2 : '') + (isSub ? '-SUB' + state.freq : '-ONCE');
+
+    var cart = loadCart();
+    var ex = cart.find(function (i) { return i.variantId === vid; });
+    if (ex) ex.qty += 1;
+    else cart.push({
+      handle: offer.id,
+      variantId: vid,
+      title: offer.title,
+      variantLabel: finishesText + ' · ' + modeText,
+      price: price,
+      image: offer.image,
+      qty: 1
+    });
+    saveCart(cart);
+    renderCart();
+    openDrawer();
+    showToast('Ajouté au panier');
+  }
+
+  function renderSwatchGroup(label, currentId, attr) {
+    var cur = finishById(currentId);
+    return (
+      '<div>' +
+        '<span class="variant-label" style="margin-bottom:8px;">' + label + ' : <strong style="color:var(--clr-ink);text-transform:none;letter-spacing:0;">' + cur.label + '</strong></span>' +
+        '<div class="mono-swatch-row">' +
+          FINISHES.map(function (f) {
+            return '<button type="button" class="swatch-dot' + (f.id === currentId ? ' is-active' : '') + '" ' + attr + '="' + f.id + '" title="' + f.label + '" aria-label="' + label + ' ' + f.label + '"><span class="swatch-fill" style="background:' + f.bg + ';"></span></button>';
+          }).join('') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderConfigurator() {
+    var offer = OFFERS[state.offer];
+    var isSub = state.mode === 'sub';
+    var activePrice = isSub ? offer.subPrice : offer.oncePrice;
+    var savings = Math.round((offer.subCompare - offer.subPrice) * 100) / 100;
+
+    var titleEl = document.getElementById('mono-title');
+    if (titleEl) titleEl.textContent = offer.title;
+
+    var priceEl = document.getElementById('mono-price');
+    var oldEl = document.getElementById('mono-old-price');
+    var saveEl = document.getElementById('mono-save-pill');
+    var ctaPrice = document.getElementById('mono-cta-price');
+    var stickyLabel = document.getElementById('sticky-pdp-label');
+    var stickyPrice = document.getElementById('sticky-pdp-price');
+    var boxEl = document.getElementById('mono-box-contents');
+
+    if (priceEl) priceEl.textContent = formatEUR(activePrice);
+    if (ctaPrice) ctaPrice.textContent = formatEUR(activePrice);
+    if (stickyPrice) stickyPrice.textContent = formatEUR(activePrice);
+    if (stickyLabel) stickyLabel.textContent = offer.shortLabel + ' · ' + (isSub ? ('Abo ' + state.freq + ' j') : 'Achat unique');
+    if (boxEl) boxEl.textContent = offer.boxDesc;
+
+    if (oldEl && saveEl) {
+      if (isSub) {
+        oldEl.textContent = formatEUR(offer.subCompare);
+        oldEl.hidden = false;
+        saveEl.textContent = '-' + formatEUR(savings);
+        saveEl.hidden = false;
+      } else {
+        oldEl.hidden = true;
+        saveEl.hidden = true;
+      }
+    }
+
+    // Offers switcher
+    document.querySelectorAll('[data-mono-offer]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-mono-offer') === state.offer);
+    });
+
+    // Swatch groups
+    var swatchContainer = document.getElementById('mono-swatches');
+    if (swatchContainer) {
+      var html = renderSwatchGroup(state.offer === 'duo' ? 'Pommeau 1' : 'Finition', state.finish1, 'data-f1');
+      if (state.offer === 'duo') {
+        html += renderSwatchGroup('Pommeau 2', state.finish2, 'data-f2');
+      }
+      swatchContainer.innerHTML = html;
+      swatchContainer.querySelectorAll('[data-f1]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.finish1 = b.getAttribute('data-f1');
+          var mainImg = document.getElementById('pdp-main-img');
+          var fObj = finishById(state.finish1);
+          if (mainImg && fObj.img) mainImg.src = fObj.img;
+          renderConfigurator();
+        });
+      });
+      swatchContainer.querySelectorAll('[data-f2]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.finish2 = b.getAttribute('data-f2');
+          var mainImg = document.getElementById('pdp-main-img');
+          var fObj = finishById(state.finish2);
+          if (mainImg && fObj.img) mainImg.src = fObj.img;
+          renderConfigurator();
+        });
+      });
+    }
+
+    // Subscription cards
+    var subContainer = document.getElementById('mono-sub-container');
+    if (subContainer) {
+      var qtyPrefix = offer.refillCount === 1 ? '1 filtre de remplacement livré tous les' : (offer.refillCount + ' filtres de remplacement livrés tous les');
+      var refillPriceNote = offer.refillCount === 1
+        ? '(' + formatEUR(offer.refillPrice) + ')'
+        : '(' + formatEUR(offer.refillPrice) + ' · ' + offer.perDay + ')';
+
+      subContainer.innerHTML =
+        '<div class="sub-card' + (isSub ? ' is-active' : '') + '">' +
+          '<div class="sub-card-banner">Plus Populaire</div>' +
+          '<button type="button" class="sub-card-btn" data-mode="sub" role="radio" aria-checked="' + (isSub ? 'true' : 'false') + '">' +
+            '<span class="sub-card-left"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">Avec livraison régulière de filtres</span></span>' +
+            '<span class="sub-right"><span class="sub-price-now">' + formatEUR(offer.subPrice) + '</span><span class="sub-price-old">' + formatEUR(offer.subCompare) + '</span><br><span class="sub-save-tag">-' + formatEUR(savings) + '</span></span>' +
+          '</button>' +
+          '<div class="sub-details">' +
+            '<span>Inclus aujourd’hui : ' + (state.offer === 'duo' ? '2 pommeaux filtrants + 2 filtres.' : '1 pommeau filtrant + 1 filtre.') + '</span>' +
+            '<div class="sub-freq-row">' +
+              '<span>' + qtyPrefix + '</span>' +
+              '<select id="mono-freq-select" class="sub-freq-select" aria-label="Fréquence de livraison des filtres">' +
+                '<option value="60"' + (state.freq === 60 ? ' selected' : '') + '>60 jours</option>' +
+                '<option value="90"' + (state.freq === 90 ? ' selected' : '') + '>90 jours</option>' +
+                '<option value="120"' + (state.freq === 120 ? ' selected' : '') + '>120 jours</option>' +
+              '</select>' +
+              '<span style="white-space:nowrap;"><strong>' + refillPriceNote + '</strong></span>' +
+            '</div>' +
+            '<span>Sans engagement : modifiez ou annulez en un clic.</span>' +
+            '<span class="sub-warranty-pill">✓ Extension de garantie offerte</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sub-card' + (!isSub ? ' is-active' : '') + '">' +
+          '<button type="button" class="sub-card-btn" data-mode="once" role="radio" aria-checked="' + (!isSub ? 'true' : 'false') + '" style="align-items:center;">' +
+            '<span class="sub-card-left" style="align-items:center;"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">Achat Unique</span></span>' +
+            '<span class="sub-right"><span class="sub-price-now">' + formatEUR(offer.oncePrice) + '</span></span>' +
+          '</button>' +
+        '</div>';
+
+      subContainer.querySelectorAll('[data-mode]').forEach(function (b) {
+        b.addEventListener('click', function () { state.mode = b.getAttribute('data-mode'); renderConfigurator(); });
+      });
+      var sel = document.getElementById('mono-freq-select');
+      if (sel) {
+        sel.addEventListener('change', function () {
+          state.freq = Number(sel.value) || 90;
+          state.mode = 'sub';
+          renderConfigurator();
+        });
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-mono-offer]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.offer = btn.getAttribute('data-mono-offer');
+        renderConfigurator();
+      });
+    });
+
+    document.querySelectorAll('[data-mono-add]').forEach(function (btn) {
+      btn.addEventListener('click', addCurrentProduct);
+    });
+
+    var crossAdd = document.getElementById('mono-cross-add');
+    if (crossAdd) crossAdd.addEventListener('click', addCrossSell);
+    var crossAdd2 = document.getElementById('mono-cross-add-2');
+    if (crossAdd2) crossAdd2.addEventListener('click', addCrossSell);
+
+    document.querySelectorAll('[data-open-cart]').forEach(function (b) { b.addEventListener('click', openDrawer); });
+    document.querySelectorAll('[data-close-cart]').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+
+    var checkout = document.getElementById('drawer-checkout-btn');
+    if (checkout) checkout.addEventListener('click', function () { showToast('Aperçu local : connectez Shopify pour finaliser.'); });
+
+    var menuBtn = document.getElementById('menu-toggle');
+    var mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) menuBtn.addEventListener('click', function () { mobileNav.classList.toggle('is-open'); });
+
+    var mainImg = document.getElementById('pdp-main-img');
+    document.querySelectorAll('.pdp-thumb').forEach(function (t) {
+      t.addEventListener('click', function () {
+        if (mainImg) mainImg.src = t.getAttribute('data-src');
+        document.querySelectorAll('.pdp-thumb').forEach(function (x) { x.classList.remove('is-active'); });
+        t.classList.add('is-active');
+      });
+    });
+
+    document.querySelectorAll('.faq-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.faq-item');
+        if (!item) return;
+        var open = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    renderConfigurator();
+    renderCart();
+  });
+})();

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Claireau</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="announcement-bar">Livraison suivie offerte en France dès 60 € · Installation sans outil (G1/2") · Retours 30 jours</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo"><img src="assets/images/logo.svg" alt="Claireau"></a>
+      <nav class="main-nav">
+        <a href="index.html">Accueil</a><a href="collections.html">Catalogue</a><a href="product.html?handle=pommeau-filtrant-essentiel-kdf55">Pommeau Essentiel</a><a href="product.html?handle=pommeau-filtrant-eclipse">Éclipse</a><a href="about.html">Transparence</a><a href="faq.html">FAQ</a><a href="contact.html" class="is-active">Contact</a>
+      </nav>
+      <div class="header-actions"><button type="button" class="cart-trigger" data-open-cart><span>Panier</span><span class="cart-count" data-cart-count>0</span></button><button type="button" class="menu-toggle" id="menu-toggle">☰</button></div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav"><a href="index.html">Accueil</a><a href="collections.html">Catalogue</a><a href="about.html">Transparence</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Support France</span>
+        <h1 class="font-display" style="font-size:clamp(2.2rem,4vw,3rem);margin-bottom:10px;">Nous contacter</h1>
+        <p>Une question sur la compatibilité de votre douche ou votre commande ? Notre équipe répond sous 24 h ouvrées (bonjour@claireau.fr).</p>
+      </div>
+      <form class="form-card" id="contact-form">
+        <div class="form-field"><label for="c-name">Nom complet</label><input id="c-name" type="text" required placeholder="Camille Laurent"></div>
+        <div class="form-field"><label for="c-email">E-mail</label><input id="c-email" type="email" required placeholder="camille@exemple.fr"></div>
+        <div class="form-field"><label for="c-topic">Sujet</label><select id="c-topic"><option>Compatibilité / installation G1/2"</option><option>Suivi de commande</option><option>Recharges KDF-55</option><option>Retour / garantie 2 ans</option></select></div>
+        <div class="form-field"><label for="c-msg">Message</label><textarea id="c-msg" required placeholder="Décrivez votre besoin..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><div class="footer-bottom" style="border-top:none;padding-top:0;"><span>© 2026 Claireau</span><span><a href="legal.html#mentions">Mentions légales</a></span></div></div>
+  </footer>
+  <div class="drawer-backdrop" id="drawer-backdrop" data-close-cart></div>
+  <aside class="cart-drawer" id="cart-drawer"><div class="drawer-head"><h3>Votre panier (<span data-cart-count>0</span>)</h3><button type="button" class="drawer-close" data-close-cart>×</button></div><div class="shipping-meter"><div id="shipping-meter-text"></div><div class="meter-track"><div class="meter-fill" id="shipping-meter-fill"></div></div></div><div class="drawer-body" id="drawer-body"></div><div class="drawer-foot"><div class="drawer-total"><span>Total TTC</span><span id="drawer-total-price">0,00 €</span></div><button type="button" class="btn btn-primary" style="width:100%;" id="drawer-checkout-btn">Passer commande</button></div></aside>
+  <script src="assets/js/catalog.js"></script><script src="assets/js/app.js"></script>
+</body>
+</html>

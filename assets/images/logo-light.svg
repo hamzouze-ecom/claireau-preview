@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" width="220" height="44" role="img" aria-label="Claireau">
+  <g fill="none" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="22" r="15" stroke="#5EEAD4" stroke-width="1.8"/>
+    <path d="M22 11.5C22 11.5 14.5 20.5 14.5 25a7.5 7.5 0 0 0 15 0c0-4.5-7.5-13.5-7.5-13.5Z" fill="#5EEAD4" fill-opacity="0.2" stroke="#5EEAD4"/>
+  </g>
+  <text x="48" y="29" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="600" letter-spacing="0.16em" fill="#F8FAFC">CLAIREAU</text>
+</svg>
