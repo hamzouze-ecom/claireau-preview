@@ -457,7 +457,7 @@ body.ed-body {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 12px;
-  border: 1px solid #e6e3dd;
+  border: none;
 }
 
 .ed-filter-fig figcaption {
