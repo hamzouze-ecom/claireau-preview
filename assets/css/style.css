@@ -882,10 +882,10 @@ h1, h2, h3 {
 }
 
 .pdp-gallery-main {
-  border-radius: var(--radius-xl);
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--clr-border);
-  background: var(--clr-surface-alt);
+  border: none;
+  background: #f6f5f2;
   aspect-ratio: 1 / 1;
 }
 
@@ -923,10 +923,10 @@ h1, h2, h3 {
 }
 
 .pdp-info {
-  background: var(--clr-surface);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-xl);
-  padding: 28px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
 }
 
 .pdp-info h1 {
@@ -3085,6 +3085,18 @@ body {
 }
 
 /* Final Borderless Buy Box Overrides (takes precedence over legacy rules) */
+.pdp-info {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.pdp-gallery-main {
+  border: none;
+  border-radius: 12px;
+}
+
 .pdp-thumb {
   border: none;
   border-radius: 10px;
