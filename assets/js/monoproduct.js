@@ -48,7 +48,7 @@
     title: 'Brosse Massante',
     price: 24.00,
     compare: 29.00,
-    image: 'assets/images/finish-noir-mat.jpg'
+    image: 'assets/images/brosse-massante.jpg'
   };
 
   var state = {
