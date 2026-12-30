@@ -2119,7 +2119,8 @@ h1, h2, h3 {
   background: #f5f4f0;
 }
 
-.demo-trio-card img {
+.demo-trio-card img,
+.demo-trio-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -3744,7 +3745,8 @@ body {
   background: #f5f4f0;
 }
 
-.demo-trio-card img {
+.demo-trio-card img,
+.demo-trio-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
