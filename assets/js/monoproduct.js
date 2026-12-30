@@ -15,45 +15,47 @@
     solo: {
       id: 'solo',
       title: 'Pommeau Filtrant 2.0',
-      shortLabel: 'Pommeau seul',
+      shortLabel: '1 Pommeau',
       subPrice: 79.00,
       subCompare: 99.00,
+      subSaveLabel: '-20 €',
       oncePrice: 99.00,
-      refillPrice: 36.00,
+      onceLine: 'Pommeau + 1er filtre inclus. Sans renouvellement.',
       refillCount: 1,
-      boxDesc: '1× Pommeau Filtrant 2.0, 1× Cartouche filtrante 3 étages (3 mois), 1× Joint universel G1/2", 1× Guide rapide.',
-      image: 'assets/images/finish-chrome-blanc.jpg',
-      perDay: '0,40 €/j'
+      refillPrice: 36.00,
+      boxDesc: '1× Pommeau Filtrant 2.0, 1× Cartouche 3 étages, 1× Joint universel G1/2", 1× Guide rapide.',
+      image: 'assets/images/finish-chrome-blanc.jpg'
     },
     duo: {
       id: 'duo',
-      title: 'Pack Duo — Pommeaux Filtrants 2.0',
-      shortLabel: 'Pack Duo (2×)',
+      title: 'Pommeau Filtrant 2.0',
+      shortLabel: 'Pack Duo (2x)',
       subPrice: 134.00,
       subCompare: 158.00,
+      subSaveLabel: '-24 €',
       oncePrice: 168.00,
-      refillPrice: 72.00,
+      onceLine: '2 pommeaux + 2 filtres inclus. Sans renouvellement.',
       refillCount: 2,
-      boxDesc: '2× Pommeaux Filtrants 2.0 (finitions au choix), 2× Cartouches filtrantes 3 étages (3 mois chacune), 2× Joints universels G1/2", 1× Guide rapide.',
-      image: 'assets/images/pack-duo-hero.jpg',
-      perDay: '0,80 €/j'
+      refillPrice: 72.00,
+      boxDesc: '2× Pommeaux Filtrants 2.0, 2× Cartouches 3 étages, 2× Joints universels G1/2", 1× Guide rapide.',
+      image: 'assets/images/pack-duo-hero.jpg'
     }
   };
 
   var CROSS_SELL = {
-    handle: 'brosse-massante-cuir-chevelu',
+    handle: 'brosse-massante',
     variantId: 'CLR-BRS-01',
     title: 'Brosse Massante',
     price: 24.00,
     compare: 29.00,
-    image: 'assets/images/product-eclipse.jpg'
+    image: 'assets/images/finish-noir-mat.jpg'
   };
 
   var state = {
-    offer: 'duo',
+    offer: 'solo',
     finish1: FINISHES[0].id,
     finish2: FINISHES[0].id,
-    mode: 'sub', // 'sub' | 'once'
+    mode: 'sub',
     freq: 90
   };
 
@@ -85,7 +87,7 @@
     toast.textContent = msg;
     toast.classList.add('is-visible');
     window.clearTimeout(toast._t);
-    toast._t = window.setTimeout(function () { toast.classList.remove('is-visible'); }, 3000);
+    toast._t = window.setTimeout(function () { toast.classList.remove('is-visible'); }, 2800);
   }
 
   function openDrawer() {
@@ -117,7 +119,7 @@
 
     if (meterText && meterFill) {
       if (total >= FREE_SHIPPING_THRESHOLD) {
-        meterText.textContent = 'Livraison suivie en France offerte débloquée !';
+        meterText.textContent = 'Livraison offerte débloquée !';
         meterFill.style.width = '100%';
       } else {
         meterText.textContent = 'Plus que ' + formatEUR(FREE_SHIPPING_THRESHOLD - total) + ' pour la livraison offerte.';
@@ -144,7 +146,7 @@
                 '<span>' + item.qty + '</span>' +
                 '<button type="button" data-qty-plus="' + item.variantId + '" aria-label="Augmenter">+</button>' +
               '</div>' +
-              '<strong>' + formatEUR(item.price * item.qty) + '</strong>' +
+              '<strong style="white-space:nowrap;">' + formatEUR(item.price * item.qty) + '</strong>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -154,7 +156,7 @@
     if (!cart.some(function (i) { return i.variantId === CROSS_SELL.variantId; })) {
       html += (
         '<div class="cart-upsell">' +
-          '<div><strong>' + CROSS_SELL.title + '</strong><br><span style="color:#64748b">' + formatEUR(CROSS_SELL.price) + ' <del>' + formatEUR(CROSS_SELL.compare) + '</del></span></div>' +
+          '<div><strong>' + CROSS_SELL.title + '</strong><br><span style="color:#64748b;white-space:nowrap;">' + formatEUR(CROSS_SELL.price) + ' <del>' + formatEUR(CROSS_SELL.compare) + '</del></span></div>' +
           '<button type="button" class="btn-card-add" data-add-cross>+ Ajouter</button>' +
         '</div>'
       );
@@ -198,7 +200,7 @@
       handle: CROSS_SELL.handle,
       variantId: CROSS_SELL.variantId,
       title: CROSS_SELL.title,
-      variantLabel: 'Se fixe sur le pommeau 2.0',
+      variantLabel: 'Compatible pommeau 2.0',
       price: CROSS_SELL.price,
       image: CROSS_SELL.image,
       qty: 1
@@ -217,7 +219,7 @@
     var price = isSub ? offer.subPrice : offer.oncePrice;
     var finishesText = state.offer === 'duo' ? (f1.label + ' + ' + f2.label) : f1.label;
     var modeText = isSub
-      ? ('Abo ' + offer.refillCount + ' filtre' + (offer.refillCount > 1 ? 's' : '') + ' / ' + state.freq + ' j (' + formatEUR(offer.refillPrice) + ')')
+      ? ('Abo ' + offer.refillCount + ' filtre' + (offer.refillCount > 1 ? 's' : '') + ' / ' + state.freq + ' j')
       : 'Achat unique';
     var vid = 'CLR-' + state.offer.toUpperCase() + '-' + state.finish1 + (state.offer === 'duo' ? '-' + state.finish2 : '') + (isSub ? '-SUB' + state.freq : '-ONCE');
 
@@ -227,10 +229,10 @@
     else cart.push({
       handle: offer.id,
       variantId: vid,
-      title: offer.title,
+      title: state.offer === 'duo' ? 'Pack Duo (2x)' : 'Pommeau Filtrant 2.0',
       variantLabel: finishesText + ' · ' + modeText,
       price: price,
-      image: offer.image,
+      image: state.offer === 'duo' ? offer.image : f1.img,
       qty: 1
     });
     saveCart(cart);
@@ -239,11 +241,11 @@
     showToast('Ajouté au panier');
   }
 
-  function renderSwatchGroup(label, currentId, attr) {
+  function renderSwatchGroup(label, currentId, attr, compact) {
     var cur = finishById(currentId);
     return (
       '<div>' +
-        '<span class="variant-label" style="margin-bottom:8px;">' + label + ' : <strong style="color:var(--clr-ink);text-transform:none;letter-spacing:0;">' + cur.label + '</strong></span>' +
+        '<span class="variant-label" style="margin-bottom:6px;font-size:11px;">' + label + ' : <strong style="color:var(--clr-ink);text-transform:none;letter-spacing:0;">' + (compact ? cur.label.replace('Chrome ', 'C. ') : cur.label) + '</strong></span>' +
         '<div class="mono-swatch-row">' +
           FINISHES.map(function (f) {
             return '<button type="button" class="swatch-dot' + (f.id === currentId ? ' is-active' : '') + '" ' + attr + '="' + f.id + '" title="' + f.label + '" aria-label="' + label + ' ' + f.label + '"><span class="swatch-fill" style="background:' + f.bg + ';"></span></button>';
@@ -257,14 +259,9 @@
     var offer = OFFERS[state.offer];
     var isSub = state.mode === 'sub';
     var activePrice = isSub ? offer.subPrice : offer.oncePrice;
-    var savings = Math.round((offer.subCompare - offer.subPrice) * 100) / 100;
-
-    var titleEl = document.getElementById('mono-title');
-    if (titleEl) titleEl.textContent = offer.title;
 
     var priceEl = document.getElementById('mono-price');
     var oldEl = document.getElementById('mono-old-price');
-    var saveEl = document.getElementById('mono-save-pill');
     var ctaPrice = document.getElementById('mono-cta-price');
     var stickyLabel = document.getElementById('sticky-pdp-label');
     var stickyPrice = document.getElementById('sticky-pdp-price');
@@ -276,31 +273,31 @@
     if (stickyLabel) stickyLabel.textContent = offer.shortLabel + ' · ' + (isSub ? ('Abo ' + state.freq + ' j') : 'Achat unique');
     if (boxEl) boxEl.textContent = offer.boxDesc;
 
-    if (oldEl && saveEl) {
+    if (oldEl) {
       if (isSub) {
         oldEl.textContent = formatEUR(offer.subCompare);
         oldEl.hidden = false;
-        saveEl.textContent = '-' + formatEUR(savings);
-        saveEl.hidden = false;
       } else {
         oldEl.hidden = true;
-        saveEl.hidden = true;
       }
     }
 
-    // Offers switcher
     document.querySelectorAll('[data-mono-offer]').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-mono-offer') === state.offer);
     });
 
-    // Swatch groups
     var swatchContainer = document.getElementById('mono-swatches');
     if (swatchContainer) {
-      var html = renderSwatchGroup(state.offer === 'duo' ? 'Pommeau 1' : 'Finition', state.finish1, 'data-f1');
       if (state.offer === 'duo') {
-        html += renderSwatchGroup('Pommeau 2', state.finish2, 'data-f2');
+        swatchContainer.classList.add('is-duo');
+        swatchContainer.innerHTML =
+          renderSwatchGroup('Pommeau 1', state.finish1, 'data-f1', true) +
+          renderSwatchGroup('Pommeau 2', state.finish2, 'data-f2', true);
+      } else {
+        swatchContainer.classList.remove('is-duo');
+        swatchContainer.innerHTML = renderSwatchGroup('Couleur', state.finish1, 'data-f1', false);
       }
-      swatchContainer.innerHTML = html;
+
       swatchContainer.querySelectorAll('[data-f1]').forEach(function (b) {
         b.addEventListener('click', function () {
           state.finish1 = b.getAttribute('data-f1');
@@ -321,41 +318,37 @@
       });
     }
 
-    // Subscription cards
+    // Ultra-compact 2-card subscription block (ZERO BLABLA)
     var subContainer = document.getElementById('mono-sub-container');
     if (subContainer) {
-      var qtyPrefix = offer.refillCount === 1 ? '1 filtre de remplacement livré tous les' : (offer.refillCount + ' filtres de remplacement livrés tous les');
-      var refillPriceNote = offer.refillCount === 1
-        ? '(' + formatEUR(offer.refillPrice) + ')'
-        : '(' + formatEUR(offer.refillPrice) + ' · ' + offer.perDay + ')';
+      var freqPrefix = offer.refillCount === 1 ? '1 filtre envoyé tous les :' : '2 filtres envoyés tous les :';
 
       subContainer.innerHTML =
         '<div class="sub-card' + (isSub ? ' is-active' : '') + '">' +
-          '<div class="sub-card-banner">Plus Populaire</div>' +
-          '<button type="button" class="sub-card-btn" data-mode="sub" role="radio" aria-checked="' + (isSub ? 'true' : 'false') + '">' +
-            '<span class="sub-card-left"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">Avec livraison régulière de filtres</span></span>' +
-            '<span class="sub-right"><span class="sub-price-now">' + formatEUR(offer.subPrice) + '</span><span class="sub-price-old">' + formatEUR(offer.subCompare) + '</span><br><span class="sub-save-tag">-' + formatEUR(savings) + '</span></span>' +
+          '<button type="button" class="sub-card-btn" data-mode="sub" role="radio" aria-checked="' + (isSub ? 'true' : 'false') + '" style="padding:12px 14px;">' +
+            '<span class="sub-card-left"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">Abonnement filtres (' + offer.subSaveLabel + ')</span></span>' +
+            '<span class="sub-right"><span class="sub-price-now">' + formatEUR(offer.subPrice) + '</span></span>' +
           '</button>' +
-          '<div class="sub-details">' +
-            '<span>Inclus aujourd’hui : ' + (state.offer === 'duo' ? '2 pommeaux filtrants + 2 filtres.' : '1 pommeau filtrant + 1 filtre.') + '</span>' +
-            '<div class="sub-freq-row">' +
-              '<span>' + qtyPrefix + '</span>' +
-              '<select id="mono-freq-select" class="sub-freq-select" aria-label="Fréquence de livraison des filtres">' +
+          '<div class="sub-details" style="padding:0 14px 12px 42px;gap:4px;">' +
+            '<div class="sub-compact-line">' +
+              '<span>' + freqPrefix + '</span>' +
+              '<select id="mono-freq-select" class="sub-freq-select" style="min-height:30px;padding:2px 8px;font-size:12px;" aria-label="Fréquence">' +
                 '<option value="60"' + (state.freq === 60 ? ' selected' : '') + '>60 jours</option>' +
                 '<option value="90"' + (state.freq === 90 ? ' selected' : '') + '>90 jours</option>' +
                 '<option value="120"' + (state.freq === 120 ? ' selected' : '') + '>120 jours</option>' +
               '</select>' +
-              '<span style="white-space:nowrap;"><strong>' + refillPriceNote + '</strong></span>' +
             '</div>' +
-            '<span>Sans engagement : modifiez ou annulez en un clic.</span>' +
-            '<span class="sub-warranty-pill">✓ Extension de garantie offerte</span>' +
+            '<span class="sub-compact-muted">Modifiable ou annulable en 1 clic.</span>' +
           '</div>' +
         '</div>' +
         '<div class="sub-card' + (!isSub ? ' is-active' : '') + '">' +
-          '<button type="button" class="sub-card-btn" data-mode="once" role="radio" aria-checked="' + (!isSub ? 'true' : 'false') + '" style="align-items:center;">' +
-            '<span class="sub-card-left" style="align-items:center;"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">Achat Unique</span></span>' +
+          '<button type="button" class="sub-card-btn" data-mode="once" role="radio" aria-checked="' + (!isSub ? 'true' : 'false') + '" style="padding:12px 14px;align-items:center;">' +
+            '<span class="sub-card-left"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">Achat unique</span></span>' +
             '<span class="sub-right"><span class="sub-price-now">' + formatEUR(offer.oncePrice) + '</span></span>' +
           '</button>' +
+          '<div class="sub-details" style="padding:0 14px 11px 42px;">' +
+            '<span class="sub-compact-muted">' + offer.onceLine + '</span>' +
+          '</div>' +
         '</div>';
 
       subContainer.querySelectorAll('[data-mode]').forEach(function (b) {
@@ -373,9 +366,16 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    var paramOffer = new URLSearchParams(window.location.search).get('offer');
+    if (paramOffer === 'duo' || paramOffer === 'solo') state.offer = paramOffer;
+
     document.querySelectorAll('[data-mono-offer]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.offer = btn.getAttribute('data-mono-offer');
+        var mainImg = document.getElementById('pdp-main-img');
+        if (mainImg) {
+          mainImg.src = state.offer === 'duo' ? OFFERS.duo.image : finishById(state.finish1).img;
+        }
         renderConfigurator();
       });
     });
@@ -383,11 +383,6 @@
     document.querySelectorAll('[data-mono-add]').forEach(function (btn) {
       btn.addEventListener('click', addCurrentProduct);
     });
-
-    var crossAdd = document.getElementById('mono-cross-add');
-    if (crossAdd) crossAdd.addEventListener('click', addCrossSell);
-    var crossAdd2 = document.getElementById('mono-cross-add-2');
-    if (crossAdd2) crossAdd2.addEventListener('click', addCrossSell);
 
     document.querySelectorAll('[data-open-cart]').forEach(function (b) { b.addEventListener('click', openDrawer); });
     document.querySelectorAll('[data-close-cart]').forEach(function (b) { b.addEventListener('click', closeDrawer); });
