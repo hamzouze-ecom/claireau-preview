@@ -1793,13 +1793,35 @@ h1, h2, h3 {
 }
 
 /* Ultra-compact Buy Box (3-second clarity) */
+/* Refined Light Typography Override */
+body {
+  font-weight: 300;
+}
+
 .pdp-serif-title {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: clamp(2rem, 3.4vw, 2.5rem) !important;
-  font-weight: 600 !important;
+  font-size: clamp(2.1rem, 3.4vw, 2.6rem) !important;
+  font-weight: 400 !important;
   line-height: 1.06 !important;
-  letter-spacing: -0.015em !important;
+  letter-spacing: -0.01em !important;
   margin: 0 0 4px !important;
+}
+
+.btn,
+.btn-card-add,
+.sub-title,
+.mono-offer-btn strong,
+.pdp-price-now,
+.sub-price-now,
+.faq-btn,
+.tp-review-title,
+.pdp-res-body h3,
+.cmp-table td strong {
+  font-weight: 500 !important;
+}
+
+.pdp-serif-title {
+  /* replaced by light rule above */
 }
 
 .mono-swatch-groups.is-duo {
