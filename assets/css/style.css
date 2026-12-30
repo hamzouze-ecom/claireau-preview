@@ -821,6 +821,25 @@ h1, h2, h3 {
 .pdp-gallery {
   position: sticky;
   top: 90px;
+  min-width: 0;
+}
+
+.pdp-info {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .pdp-info {
+    padding: 16px;
+  }
+  .pay-row-oneline {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
 }
 
 .pdp-gallery-main {
