@@ -155,9 +155,20 @@
 
     if (!cart.some(function (i) { return i.variantId === CROSS_SELL.variantId; })) {
       html += (
-        '<div class="cart-upsell">' +
-          '<div><strong>' + CROSS_SELL.title + '</strong><br><span style="color:#64748b;white-space:nowrap;">' + formatEUR(CROSS_SELL.price) + ' <del>' + formatEUR(CROSS_SELL.compare) + '</del></span></div>' +
-          '<button type="button" class="btn-card-add" data-add-cross>+ Ajouter</button>' +
+        '<div class="clr-upsell-card clr-upsell-card--drawer">' +
+          '<div class="clr-upsell-head">' +
+            '<strong>Complétez votre Claireau</strong>' +
+            '<span class="clr-upsell-badge">Recommandé</span>' +
+          '</div>' +
+          '<div class="clr-upsell-body">' +
+            '<img src="' + CROSS_SELL.image + '" alt="' + CROSS_SELL.title + '">' +
+            '<div style="min-width:0;">' +
+              '<span class="clr-upsell-title">' + CROSS_SELL.title + '</span>' +
+              '<span class="clr-upsell-price">' + formatEUR(CROSS_SELL.price) + ' <del>' + formatEUR(CROSS_SELL.compare) + '</del></span>' +
+            '</div>' +
+            '<button type="button" class="clr-upsell-btn" data-add-cross>Ajouter</button>' +
+          '</div>' +
+          '<p class="clr-upsell-note">Se fixe au pommeau filtrant Claireau 2.0. Stimule le cuir chevelu.</p>' +
         '</div>'
       );
     }
@@ -396,6 +407,10 @@
 
     document.querySelectorAll('[data-mono-add]').forEach(function (btn) {
       btn.addEventListener('click', addCurrentProduct);
+    });
+
+    document.querySelectorAll('[data-add-upsell]').forEach(function (btn) {
+      btn.addEventListener('click', addCrossSell);
     });
 
     document.querySelectorAll('[data-open-cart]').forEach(function (b) { b.addEventListener('click', openDrawer); });
