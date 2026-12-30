@@ -333,7 +333,7 @@
           '</button>' +
           '<div class="sub-details" style="padding:0 14px 12px 42px;gap:4px;">' +
             '<div class="sub-compact-line"><strong>' + cadenceLine + '</strong></div>' +
-            '<span class="sub-compact-muted">3 mois : la durée optimale avant saturation, pour préserver filtration et pression. Modifiable ou annulable en 1 clic.</span>' +
+            '<span class="sub-compact-muted">3 mois : cycle idéal avant saturation. Modifiable en 1 clic.</span>' +
           '</div>' +
         '</div>' +
         '<div class="sub-card' + (!isSub ? ' is-active' : '') + '">' +
