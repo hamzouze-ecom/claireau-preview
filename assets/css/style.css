@@ -1849,6 +1849,35 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
+.pay-icons-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f0ec;
+}
+
+.pay-card {
+  height: 24px;
+  padding: 3px 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pay-card svg {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
 /* Monochrome Scrolling Authority Marquee */
 .ed-marquee {
   background: #ffffff;

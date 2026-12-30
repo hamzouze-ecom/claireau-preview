@@ -964,6 +964,32 @@ body.ed-body {
   transform: translate(-50%, 0);
 }
 
+.pay-icons-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pay-card {
+  height: 24px;
+  padding: 3px 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pay-card svg {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .ed-nav {
