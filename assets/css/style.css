@@ -1849,6 +1849,154 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
+/* Product Page Bottom Editorial Sections */
+.pdp-sand-ed {
+  background: #f9f8f6;
+  border-block: 1px solid #e6e3dd;
+}
+
+.pdp-results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.pdp-res-card {
+  background: #ffffff;
+  border: 1px solid #e5e2dc;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.05);
+}
+
+.pdp-res-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.pdp-res-body {
+  padding: 16px 18px;
+}
+
+.pdp-res-body h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 4px;
+}
+
+.pdp-res-body p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #57534e;
+}
+
+.pdp-tp-scroll {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pdp-line-acc {
+  border-top: 1px solid #dcd8d0;
+}
+
+.pdp-line-item {
+  border-bottom: 1px solid #dcd8d0;
+}
+
+.pdp-line-item .faq-btn {
+  padding: 16px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.pdp-line-item .faq-panel {
+  padding: 0 0 16px;
+  font-size: 14px;
+  color: #57534e;
+}
+
+@media (max-width: 960px) {
+  .pdp-results-grid {
+    grid-template-columns: 1fr;
+  }
+  .pdp-tp-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding-bottom: 8px;
+  }
+  .pdp-tp-scroll .tp-review-card {
+    min-width: 260px;
+    width: 260px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
+.pdp-footer-dark {
+  background: #111827;
+  color: #d1d5db;
+  padding: 56px 0 28px;
+  margin-top: 0;
+}
+
+.pdp-footer-dark h4 {
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.pdp-footer-dark ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 9px;
+  font-size: 13.5px;
+}
+
+.pdp-footer-dark a:hover {
+  color: #ffffff;
+}
+
+.pdp-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 12.5px;
+  color: #9ca3af;
+}
+
+.pdp-footer-bottom .pay-icons-row {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+@media (max-width: 640px) {
+  body.has-sticky-pdp {
+    padding-bottom: 92px !important;
+    background: #111827;
+  }
+  body.has-sticky-pdp main {
+    background: #ffffff;
+  }
+}
+
 .pay-icons-row {
   display: flex;
   align-items: center;
