@@ -327,31 +327,40 @@
       });
     }
 
-    // Subscription cards: fixed clear 90-day cycle + concise explanation
+    // Subscription cards: crystal-clear "Aujourd'hui" vs "Puis dans 90 j"
     var subContainer = document.getElementById('mono-sub-container');
     if (subContainer) {
-      var cadenceLine = offer.refillCount === 1
-        ? 'Un filtre envoyé tous les 90 jours (' + formatEUR(offer.refillPrice) + ')'
-        : '2 filtres envoyés tous les 90 jours (' + formatEUR(offer.refillPrice) + ')';
+      var subTitle = offer.refillCount === 1
+        ? ('Pommeau + Abo filtres (' + offer.subSaveLabel + ')')
+        : ('Pack Duo + Abo filtres (' + offer.subSaveLabel + ')');
+      var todayLine = offer.refillCount === 1
+        ? 'Aujourd\'hui : 1 pommeau + 1er filtre inclus'
+        : 'Aujourd\'hui : 2 pommeaux + 2 filtres inclus';
+      var nextLine = offer.refillCount === 1
+        ? ('Puis dans 90 j : 1 filtre neuf à ' + formatEUR(offer.refillPrice) + ' / 3 mois')
+        : ('Puis dans 90 j : 2 filtres neufs à ' + formatEUR(offer.refillPrice) + ' / 3 mois');
+      var onceToday = offer.refillCount === 1
+        ? '1 pommeau + 1er filtre inclus. Aucun envoi ensuite.'
+        : '2 pommeaux + 2 filtres inclus. Aucun envoi ensuite.';
 
       subContainer.innerHTML =
         '<div class="sub-card' + (isSub ? ' is-active' : '') + '">' +
-          '<button type="button" class="sub-card-btn" data-mode="sub" role="radio" aria-checked="' + (isSub ? 'true' : 'false') + '" style="padding:12px 14px;">' +
-            '<span class="sub-card-left"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">Abonnement filtres (' + offer.subSaveLabel + ')</span></span>' +
+          '<button type="button" class="sub-card-btn" data-mode="sub" role="radio" aria-checked="' + (isSub ? 'true' : 'false') + '" style="padding:12px 14px 8px;">' +
+            '<span class="sub-card-left"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">' + subTitle + '</span></span>' +
             '<span class="sub-right"><span class="sub-price-now">' + formatEUR(offer.subPrice) + '</span></span>' +
           '</button>' +
-          '<div class="sub-details" style="padding:0 14px 12px 42px;gap:4px;">' +
-            '<div class="sub-compact-line"><strong>' + cadenceLine + '</strong></div>' +
-            '<span class="sub-compact-muted">3 mois : cycle idéal avant saturation. Modifiable en 1 clic.</span>' +
+          '<div class="sub-details" style="padding:0 14px 12px 42px;gap:3px;">' +
+            '<div class="sub-compact-line"><strong>' + todayLine + '</strong></div>' +
+            '<span class="sub-compact-muted">' + nextLine + ' · Sans engagement, annulable en 1 clic.</span>' +
           '</div>' +
         '</div>' +
         '<div class="sub-card' + (!isSub ? ' is-active' : '') + '">' +
-          '<button type="button" class="sub-card-btn" data-mode="once" role="radio" aria-checked="' + (!isSub ? 'true' : 'false') + '" style="padding:12px 14px;align-items:center;">' +
-            '<span class="sub-card-left"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">Achat unique</span></span>' +
+          '<button type="button" class="sub-card-btn" data-mode="once" role="radio" aria-checked="' + (!isSub ? 'true' : 'false') + '" style="padding:12px 14px 6px;align-items:center;">' +
+            '<span class="sub-card-left"><span class="sub-radio" aria-hidden="true"></span><span class="sub-title">Achat unique (sans abo)</span></span>' +
             '<span class="sub-right"><span class="sub-price-now">' + formatEUR(offer.oncePrice) + '</span></span>' +
           '</button>' +
           '<div class="sub-details" style="padding:0 14px 11px 42px;">' +
-            '<span class="sub-compact-muted">' + offer.onceLine + '</span>' +
+            '<span class="sub-compact-muted">' + onceToday + '</span>' +
           '</div>' +
         '</div>';
 
