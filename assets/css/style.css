@@ -1969,10 +1969,31 @@ h1, h2, h3 {
   margin: 2px 0 4px;
 }
 
-/* Newsletter inline form inside final CTA band */
+/* Dedicated slim Newsletter band (separated from Buy CTA) */
+.pdp-nl-band {
+  background: #f9f8f6;
+  border-top: 1px solid #e6e3dd;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.pdp-nl-band h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 6px;
+}
+
+.pdp-nl-band p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: #57534e;
+}
+
 .pdp-newsletter {
   max-width: 440px;
-  margin: 24px auto 0;
+  margin: 0 auto;
   display: flex;
   gap: 8px;
 }
@@ -1981,29 +2002,33 @@ h1, h2, h3 {
   flex: 1;
   min-width: 0;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  border: 1px solid #d1cdc4;
+  background: #ffffff;
+  color: #1a1a1a;
   font-size: 13.5px;
 }
 
 .pdp-newsletter input::placeholder {
-  color: rgba(255, 255, 255, 0.72);
+  color: #94a3b8;
 }
 
 .pdp-newsletter button {
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 20px;
   border-radius: 999px;
   border: none;
-  background: #ffffff;
-  color: #14453d;
+  background: #14453d;
+  color: #ffffff;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.pdp-newsletter button:hover {
+  background: #0d302a;
 }
 
 @media (max-width: 480px) {
