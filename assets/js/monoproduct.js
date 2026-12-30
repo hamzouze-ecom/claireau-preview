@@ -318,10 +318,12 @@
       });
     }
 
-    // Ultra-compact 2-card subscription block (ZERO BLABLA)
+    // Subscription cards: fixed clear 90-day cycle + concise explanation
     var subContainer = document.getElementById('mono-sub-container');
     if (subContainer) {
-      var freqPrefix = offer.refillCount === 1 ? '1 filtre envoyé tous les :' : '2 filtres envoyés tous les :';
+      var cadenceLine = offer.refillCount === 1
+        ? 'Un filtre envoyé tous les 90 jours (' + formatEUR(offer.refillPrice) + ')'
+        : '2 filtres envoyés tous les 90 jours (' + formatEUR(offer.refillPrice) + ')';
 
       subContainer.innerHTML =
         '<div class="sub-card' + (isSub ? ' is-active' : '') + '">' +
@@ -330,15 +332,8 @@
             '<span class="sub-right"><span class="sub-price-now">' + formatEUR(offer.subPrice) + '</span></span>' +
           '</button>' +
           '<div class="sub-details" style="padding:0 14px 12px 42px;gap:4px;">' +
-            '<div class="sub-compact-line">' +
-              '<span>' + freqPrefix + '</span>' +
-              '<select id="mono-freq-select" class="sub-freq-select" style="min-height:30px;padding:2px 8px;font-size:12px;" aria-label="Fréquence">' +
-                '<option value="60"' + (state.freq === 60 ? ' selected' : '') + '>60 jours</option>' +
-                '<option value="90"' + (state.freq === 90 ? ' selected' : '') + '>90 jours</option>' +
-                '<option value="120"' + (state.freq === 120 ? ' selected' : '') + '>120 jours</option>' +
-              '</select>' +
-            '</div>' +
-            '<span class="sub-compact-muted">Modifiable ou annulable en 1 clic.</span>' +
+            '<div class="sub-compact-line"><strong>' + cadenceLine + '</strong></div>' +
+            '<span class="sub-compact-muted">3 mois : la durée optimale avant saturation, pour préserver filtration et pression. Modifiable ou annulable en 1 clic.</span>' +
           '</div>' +
         '</div>' +
         '<div class="sub-card' + (!isSub ? ' is-active' : '') + '">' +
@@ -354,14 +349,6 @@
       subContainer.querySelectorAll('[data-mode]').forEach(function (b) {
         b.addEventListener('click', function () { state.mode = b.getAttribute('data-mode'); renderConfigurator(); });
       });
-      var sel = document.getElementById('mono-freq-select');
-      if (sel) {
-        sel.addEventListener('change', function () {
-          state.freq = Number(sel.value) || 90;
-          state.mode = 'sub';
-          renderConfigurator();
-        });
-      }
     }
   }
 
