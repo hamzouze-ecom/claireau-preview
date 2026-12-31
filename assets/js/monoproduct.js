@@ -487,5 +487,47 @@
     }
     updateDispatchUrgency();
     window.setInterval(updateDispatchUrgency, 60000);
+
+    // Interactive Before/After comparison sliders + smooth auto-nudge + scroll reveal
+    document.querySelectorAll('.ba-compare').forEach(function (wrap) {
+      var range = wrap.querySelector('.ba-compare-range');
+      if (!range) return;
+      function setPos(v) { wrap.style.setProperty('--pos', v + '%'); }
+      range.addEventListener('input', function () { setPos(range.value); });
+      setPos(range.value || 50);
+    });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            // Subtle one-time nudge on Before/After sliders so users spot the interaction
+            var cmp = entry.target.querySelector('.ba-compare');
+            if (cmp && !cmp.dataset.nudged) {
+              cmp.dataset.nudged = '1';
+              var r = cmp.querySelector('.ba-compare-range');
+              window.setTimeout(function () {
+                cmp.style.transition = 'none';
+                cmp.style.setProperty('--pos', '38%');
+                if (r) r.value = 38;
+              }, 350);
+              window.setTimeout(function () {
+                cmp.style.setProperty('--pos', '62%');
+                if (r) r.value = 62;
+              }, 750);
+              window.setTimeout(function () {
+                cmp.style.setProperty('--pos', '50%');
+                if (r) r.value = 50;
+              }, 1150);
+            }
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.clr-reveal').forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('.clr-reveal').forEach(function (el) { el.classList.add('is-in'); });
+    }
   });
 })();
