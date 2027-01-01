@@ -2163,7 +2163,8 @@ h1, h2, h3 {
   overflow: hidden;
   background: #f2f0ec;
   user-select: none;
-  touch-action: pan-y;
+  -webkit-user-select: none;
+  touch-action: none;
   cursor: ew-resize;
   --pos: 50%;
 }
@@ -2237,13 +2238,10 @@ h1, h2, h3 {
 
 .ba-compare-range {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
+  width: 1px;
+  height: 1px;
   opacity: 0;
-  cursor: ew-resize;
-  z-index: 4;
+  pointer-events: none;
 }
 
 .ba-slider-meta h3 {
@@ -3570,9 +3568,40 @@ body {
 }
 
 .pdp-gallery-main {
+  position: relative;
   border: none;
   border-radius: 12px;
+  touch-action: pan-y;
 }
+
+.pdp-gal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(6px);
+  color: #1a1a1a;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 4;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pdp-gal-arrow:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.pdp-gal-arrow--prev { left: 10px; }
+.pdp-gal-arrow--next { right: 10px; }
 
 .pdp-thumb {
   border: none;
@@ -3938,7 +3967,8 @@ body {
   overflow: hidden;
   background: #f2f0ec;
   user-select: none;
-  touch-action: pan-y;
+  -webkit-user-select: none;
+  touch-action: none;
   cursor: ew-resize;
   --pos: 50%;
 }
@@ -4012,13 +4042,10 @@ body {
 
 .ba-compare-range {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
+  width: 1px;
+  height: 1px;
   opacity: 0;
-  cursor: ew-resize;
-  z-index: 4;
+  pointer-events: none;
 }
 
 .ba-slider-meta h3 {

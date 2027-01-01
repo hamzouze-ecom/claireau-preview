@@ -424,13 +424,45 @@
     if (menuBtn && mobileNav) menuBtn.addEventListener('click', function () { mobileNav.classList.toggle('is-open'); });
 
     var mainImg = document.getElementById('pdp-main-img');
-    document.querySelectorAll('.pdp-thumb').forEach(function (t) {
-      t.addEventListener('click', function () {
-        if (mainImg) mainImg.src = t.getAttribute('data-src');
-        document.querySelectorAll('.pdp-thumb').forEach(function (x) { x.classList.remove('is-active'); });
-        t.classList.add('is-active');
-      });
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('.pdp-thumb'));
+    var currentSlide = 0;
+
+    function goToSlide(idx) {
+      if (!thumbs.length) return;
+      currentSlide = (idx + thumbs.length) % thumbs.length;
+      var target = thumbs[currentSlide];
+      if (mainImg && target) mainImg.src = target.getAttribute('data-src');
+      thumbs.forEach(function (x, i) { x.classList.toggle('is-active', i === currentSlide); });
+    }
+
+    thumbs.forEach(function (t, i) {
+      t.addEventListener('click', function () { goToSlide(i); });
     });
+
+    var prevBtn = document.getElementById('pdp-prev');
+    var nextBtn = document.getElementById('pdp-next');
+    if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(currentSlide - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(currentSlide + 1); });
+
+    // Touch swipe left/right on product gallery
+    var galMain = document.getElementById('pdp-gallery-main');
+    if (galMain && thumbs.length > 1) {
+      var swipeStartX = 0;
+      var swipeStartY = 0;
+      galMain.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches[0]) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+      }, { passive: true });
+      galMain.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        var dx = e.changedTouches[0].clientX - swipeStartX;
+        var dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+      }, { passive: true });
+    }
 
     document.querySelectorAll('.faq-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -488,13 +520,60 @@
     updateDispatchUrgency();
     window.setInterval(updateDispatchUrgency, 60000);
 
-    // Interactive Before/After comparison sliders + smooth auto-nudge + scroll reveal
+    // Smooth Pointer-Events Before/After comparison sliders (desktop + mobile touch)
     document.querySelectorAll('.ba-compare').forEach(function (wrap) {
       var range = wrap.querySelector('.ba-compare-range');
-      if (!range) return;
-      function setPos(v) { wrap.style.setProperty('--pos', v + '%'); }
-      range.addEventListener('input', function () { setPos(range.value); });
-      setPos(range.value || 50);
+      var dragging = false;
+      var nudgeTimers = [];
+
+      function setPos(v) {
+        var clamped = Math.max(3, Math.min(97, Number(v)));
+        wrap.style.setProperty('--pos', clamped + '%');
+        if (range) range.value = String(Math.round(clamped));
+      }
+
+      function updateFromClientX(clientX) {
+        var rect = wrap.getBoundingClientRect();
+        if (!rect.width) return;
+        var pct = ((clientX - rect.left) / rect.width) * 100;
+        setPos(pct);
+      }
+
+      function cancelNudge() {
+        wrap.dataset.interacted = '1';
+        nudgeTimers.forEach(function (t) { window.clearTimeout(t); });
+        nudgeTimers = [];
+      }
+
+      wrap.addEventListener('pointerdown', function (e) {
+        cancelNudge();
+        dragging = true;
+        if (wrap.setPointerCapture) { try { wrap.setPointerCapture(e.pointerId); } catch (err) {} }
+        updateFromClientX(e.clientX);
+      });
+
+      wrap.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      function stopDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        if (wrap.releasePointerCapture) { try { wrap.releasePointerCapture(e.pointerId); } catch (err) {} }
+      }
+      wrap.addEventListener('pointerup', stopDrag);
+      wrap.addEventListener('pointercancel', stopDrag);
+
+      if (range) range.addEventListener('input', function () { cancelNudge(); setPos(range.value); });
+      wrap._scheduleNudge = function () {
+        if (wrap.dataset.nudged || wrap.dataset.interacted) return;
+        wrap.dataset.nudged = '1';
+        nudgeTimers.push(window.setTimeout(function () { if (!wrap.dataset.interacted) setPos(38); }, 350));
+        nudgeTimers.push(window.setTimeout(function () { if (!wrap.dataset.interacted) setPos(62); }, 750));
+        nudgeTimers.push(window.setTimeout(function () { if (!wrap.dataset.interacted) setPos(50); }, 1150));
+      };
+      setPos(50);
     });
 
     if ('IntersectionObserver' in window) {
@@ -502,25 +581,8 @@
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-in');
-            // Subtle one-time nudge on Before/After sliders so users spot the interaction
             var cmp = entry.target.querySelector('.ba-compare');
-            if (cmp && !cmp.dataset.nudged) {
-              cmp.dataset.nudged = '1';
-              var r = cmp.querySelector('.ba-compare-range');
-              window.setTimeout(function () {
-                cmp.style.transition = 'none';
-                cmp.style.setProperty('--pos', '38%');
-                if (r) r.value = 38;
-              }, 350);
-              window.setTimeout(function () {
-                cmp.style.setProperty('--pos', '62%');
-                if (r) r.value = 62;
-              }, 750);
-              window.setTimeout(function () {
-                cmp.style.setProperty('--pos', '50%');
-                if (r) r.value = 50;
-              }, 1150);
-            }
+            if (cmp && cmp._scheduleNudge) cmp._scheduleNudge();
             io.unobserve(entry.target);
           }
         });
